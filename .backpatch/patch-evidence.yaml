@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.0.6.1-backpatch-00004
+release: 1.0.6.1-backpatch-00005
 baseline: v1.0.6+backpatch.baseline
 fixes:
   - cve: CVE-2026-41700
@@ -34,12 +34,11 @@ fixes:
     basis: adapted
     artifacts:
       - org.springframework.graphql:spring-graphql
-    note: New in this release; ported onto 1.0.6; fixed at 1.0.6.1-backpatch-00004 (backpatch-spring-graphql@23aeb31).
+    note: Carried from 1.0.6.1-backpatch-00004; ported onto 1.0.6; fixed at 1.0.6.1-backpatch-00004 (backpatch-spring-graphql@23aeb31).
 tests:
-  commit: 23aeb3164cdb2c938c0f2f5bfe70fe40626d4021
-  command: ./gradlew --no-daemon -I <alliance>/ecosystem/gradle/init-backpatch.gradle -Dbackpatch.version=1.0.6.1-backpatch-00004 -Dbackpatch.repository.url=file:///nonexistent -Dbackpatch.compile.jdk=8 -p spring-graphql test --rerun-tasks --continue
-  runtime: Gradle wrapper of the repository on Zulu 17.0.16; compiled and tested on the build's Java 8 toolchain, Zulu 8u382
-  report: spring-graphql-1.0.6.1-backpatch-00004-tests.zip
-  report_sha256: 4526af81736ef6a22328ea605149d0545a4918d65154caaf4e435da2aa5b02fc
+  commit: 0cc9e35239894c595edb5d77222c41031857ac17
+  command: none in this repository
+  runtime: none, no build or test ran for this release
+  report: carried, see the evidence of the release named in the note
   result: pass
-  note: the full spring-graphql module suite, 294 tests run, 0 failed, 0 errors, 1 skipped, at the tested commit
+  note: "this release is a tooling update, it carries no new fix, nothing ran here; its test provenance is tooling-2026-11-03-spring-graphql-1.0: a tooling update of moderne-backpatch-alliance/backpatch-spring-graphql at v1.0.6.1-backpatch-00004, whose .backpatch/patch-evidence.yaml says what ran"
