@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 1.4.6.1-backpatch-00001
+baseline: v1.4.6+backpatch.baseline
+fixes:
+  - cve: CVE-2026-59286
+    upstream_fix_url: https://github.com/spring-projects/spring-graphql/commit/a386b50db854ce54b018413f8c5345d4767b2fad
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59286
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-graphql/commit/9e527af
+    basis: adapted
+    artifacts:
+      - org.springframework.graphql:spring-graphql
+    note: New in this release; ported onto 1.4.6; fixed at 1.4.6.1-backpatch-00001 (backpatch-spring-graphql@9e527af).
+tests:
+  commit: 9e527af36046e3c9a91e6b84f131373f359cef28
+  command: ./gradlew --no-daemon :spring-graphql:test --continue (the tag's Gradle wrapper, Central through Moderne's cache; the report decides)
+  runtime: OpenJDK 17.0.16 (Zulu), Gradle wrapper of the repository
+  report: spring-graphql-1.4.6.1-backpatch-00001-tests.zip
+  report_sha256: 2d20d9126d2524fce7541216eb9581d462d4cb4902a2edbf89b2028b45d13315
+  result: pass
+  note: 690 tests at the patch commit, 27 of them skipped by the suite, 0 failed, 0 errors.
