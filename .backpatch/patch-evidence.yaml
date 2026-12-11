@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 1.3.7.1-backpatch-00001
+release: 1.3.7.1-backpatch-00002
 baseline: v1.3.7+backpatch.baseline
 fixes:
   - cve: CVE-2026-41699
@@ -10,12 +10,20 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.graphql:spring-graphql
-    note: New in this release; ported onto 1.3.7; fixed at 1.3.7.1-backpatch-00001 (backpatch-spring-graphql@768be81..232e137).
+    note: Carried from 1.3.7.1-backpatch-00001; ported onto 1.3.7; fixed at 1.3.7.1-backpatch-00001 (backpatch-spring-graphql@768be81..232e137).
+  - cve: CVE-2026-41700
+    upstream_fix_url: https://github.com/spring-projects/spring-graphql/commit/c21ee6ec0eab12d71b4abed659e5cf738b0e39eb
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41700
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-graphql/compare/973082c~1...ae2b1f8
+    basis: backport
+    artifacts:
+      - org.springframework.graphql:spring-graphql
+    note: New in this release; ported onto 1.3.7; fixed at 1.3.7.1-backpatch-00002 (backpatch-spring-graphql@973082c..ae2b1f8).
 tests:
-  commit: 232e137bb3aa4edad5c13c51243e823bca8d62df
+  commit: ae2b1f8bffb53e32e494b7110070f1cef035dba3
   command: ./gradlew --no-daemon :spring-graphql:test --continue (the tag's Gradle 8.14.3 wrapper, Central through Moderne's cache; the report decides)
   runtime: OpenJDK 17.0.16 (Zulu), Gradle wrapper of the repository
-  report: spring-graphql-1.3.7.1-backpatch-00001-tests.zip
-  report_sha256: a9c1633bd8e4670a1ea72677ce68abd6ed96bc0b1b93207226bba0d20dd24dc0
+  report: spring-graphql-1.3.7.1-backpatch-00002-tests.zip
+  report_sha256: 8dccb02bae32784d9045f09ae2c113983c1b77019f48090eec8d6df44b3210c7
   result: pass
-  note: 613 tests at the patch commit, 27 of them skipped by the suite, 0 failed, 0 errors.
+  note: 619 tests at the patch commit, 27 of them skipped by the suite, 0 failed, 0 errors.
