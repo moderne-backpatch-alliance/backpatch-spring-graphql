@@ -19,6 +19,7 @@ package org.springframework.graphql.data.query;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.TreeMap;
 import java.util.stream.Stream;
 
 import org.junit.jupiter.api.Test;
@@ -79,6 +80,13 @@ public class ScrollPositionCursorStrategyTests {
 		assertThatIllegalArgumentException().isThrownBy(() ->
 						this.cursorStrategy.fromCursor("K_[\"" + MultiValueMap.class.getName() + "\"," +
 				"{\"firstName\":\"Joseph\",\"lastName\":\"Heller\",\"id\":103}]"));
+	}
+
+	@Test
+	void fromJsonToCursorFailsForMapTypesNotAllowed() {
+		assertThatIllegalArgumentException().isThrownBy(() ->
+				this.cursorStrategy.fromCursor("K_[\"" + TreeMap.class.getName() + "\"," +
+						"{\"firstName\":\"Joseph\",\"lastName\":\"Heller\",\"id\":103}]"));
 	}
 
 	static Stream<Arguments> mapInstances() {
